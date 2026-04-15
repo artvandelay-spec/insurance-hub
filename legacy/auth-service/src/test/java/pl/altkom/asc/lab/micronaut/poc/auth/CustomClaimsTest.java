@@ -2,22 +2,22 @@ package pl.altkom.asc.lab.micronaut.poc.auth;
 
 import org.junit.jupiter.api.Test;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import io.micronaut.context.annotation.Property;
 import io.micronaut.http.HttpMethod;
 import io.micronaut.http.HttpRequest;
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.MediaType;
-import io.micronaut.http.client.RxHttpClient;
+import io.micronaut.http.client.HttpClient;
 import io.micronaut.http.client.annotation.Client;
 import io.micronaut.runtime.server.EmbeddedServer;
 import io.micronaut.security.authentication.Authentication;
 import io.micronaut.security.authentication.UsernamePasswordCredentials;
-import io.micronaut.security.token.jwt.render.AccessRefreshToken;
+import io.micronaut.security.token.render.AccessRefreshToken;
 import io.micronaut.security.token.jwt.validator.JwtTokenValidator;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
-import io.reactivex.Flowable;
+import reactor.core.publisher.Flux;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -29,7 +29,7 @@ public class CustomClaimsTest {
 
     @Inject
     @Client("/")
-    private RxHttpClient httpClient;
+    private HttpClient httpClient;
 
     @Test
     public void testCustomClaimsArePresentInJwt() {
@@ -47,10 +47,11 @@ public class CustomClaimsTest {
 
         //when:
         String accessToken = rsp.body().getAccessToken();
-        JwtTokenValidator tokenValidator = server.getApplicationContext().getBean(JwtTokenValidator.class);
-        Authentication authentication = Flowable
-                .fromPublisher(tokenValidator.validateToken(accessToken,request))
-                .blockingFirst();
+        @SuppressWarnings("unchecked")
+        JwtTokenValidator<HttpRequest<?>> tokenValidator = server.getApplicationContext().getBean(JwtTokenValidator.class);
+        Authentication authentication = Flux
+                .from(tokenValidator.validateToken(accessToken, request))
+                .blockFirst();
 
         //then:
         assertThat(authentication.getAttributes()).isNotNull();

@@ -16,7 +16,7 @@ import org.apache.http.ssl.TrustStrategy;
 import org.elasticsearch.client.RestClient;
 import org.elasticsearch.client.RestClientBuilder;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import javax.net.ssl.SSLContext;
 
 import io.micronaut.context.annotation.Factory;

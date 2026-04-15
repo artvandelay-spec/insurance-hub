@@ -1,7 +1,7 @@
 package pl.altkom.asc.lab.micronaut.poc.policy.search.infrastructure.adapters.web;
 
 import io.micronaut.http.annotation.Controller;
-import io.reactivex.Maybe;
+import reactor.core.publisher.Mono;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import pl.altkom.asc.lab.micronaut.poc.command.bus.CommandBus;
@@ -17,7 +17,7 @@ public class PolicySearchController implements PolicySearchOperations {
     private final CommandBus bus;
 
     @Override
-    public Maybe<FindPolicyQueryResult> policies(String queryText) {
+    public Mono<FindPolicyQueryResult> policies(String queryText) {
         log.info("Searching policies for query: {}", queryText);
         return bus.executeQuery(new FindPolicyQuery(queryText));
     }

@@ -1,6 +1,6 @@
 package pl.altkom.asc.lab.micronaut.poc.policy.search.infrastructure.adapters.db;
 
-import io.reactivex.Maybe;
+import reactor.core.publisher.Mono;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.http.HttpHost;
 import org.apache.http.auth.AuthScope;
@@ -18,10 +18,9 @@ import org.elasticsearch.action.search.SearchResponse;
 import org.elasticsearch.client.RestClient;
 import org.elasticsearch.client.RestClientBuilder;
 import org.elasticsearch.client.RestHighLevelClient;
-import org.elasticsearch.client.RestHighLevelClientBuilder;
 import org.elasticsearch.client.RequestOptions;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import javax.net.ssl.SSLContext;
 import java.security.cert.X509Certificate;
 
@@ -37,35 +36,35 @@ public class ElasticClientAdapter {
         this.restHighLevelClient = buildClient();
     }
 
-    Maybe<IndexResponse> index(IndexRequest indexRequest) {
-        return Maybe.create(sink -> {
+    Mono<IndexResponse> index(IndexRequest indexRequest) {
+        return Mono.create(sink -> {
             restHighLevelClient.indexAsync(indexRequest, RequestOptions.DEFAULT,
                     new ActionListener<IndexResponse>() {
                         @Override
                         public void onResponse(IndexResponse indexResponse) {
-                            sink.onSuccess(indexResponse);
+                            sink.success(indexResponse);
                         }
 
                         @Override
                         public void onFailure(Exception e) {
-                            sink.onError(e);
+                            sink.error(e);
                         }
                     });
         });
     }
 
-    public Maybe<SearchResponse> search(SearchRequest searchRequest) {
-        return Maybe.create(sink ->
+    public Mono<SearchResponse> search(SearchRequest searchRequest) {
+        return Mono.create(sink ->
                 restHighLevelClient.searchAsync(searchRequest, RequestOptions.DEFAULT,
                         new ActionListener<SearchResponse>() {
                             @Override
                             public void onResponse(SearchResponse searchResponse) {
-                                sink.onSuccess(searchResponse);
+                                sink.success(searchResponse);
                             }
 
                             @Override
                             public void onFailure(Exception e) {
-                                sink.onError(e);
+                                sink.error(e);
                             }
                         }));
     }
@@ -103,10 +102,7 @@ public class ElasticClientAdapter {
                     .setSocketTimeout(elasticSearchSettings.getSocketTimeout())
             );
 
-            RestClient lowLevelClient = builder.build();
-            RestHighLevelClient client = new RestHighLevelClientBuilder(lowLevelClient)
-                    .setApiCompatibilityMode(true)
-                    .build();
+            RestHighLevelClient client = new RestHighLevelClient(builder);
 
             log.info("Elasticsearch client initialized");
             testConnection(client);

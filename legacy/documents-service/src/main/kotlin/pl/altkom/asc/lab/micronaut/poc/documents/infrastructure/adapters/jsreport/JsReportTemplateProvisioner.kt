@@ -13,7 +13,7 @@ import org.slf4j.LoggerFactory
 import java.net.URL
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
-import javax.inject.Singleton
+import jakarta.inject.Singleton
 
 private const val TEMPLATE_NAME = "POLICY"
 private const val TEMPLATE_RESOURCE = "/policy.template"
