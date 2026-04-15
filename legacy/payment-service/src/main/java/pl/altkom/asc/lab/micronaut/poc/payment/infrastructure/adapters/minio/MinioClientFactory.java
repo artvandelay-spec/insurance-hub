@@ -6,7 +6,7 @@ import io.micronaut.context.annotation.Value;
 import io.minio.MinioClient;
 import okhttp3.OkHttpClient;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;

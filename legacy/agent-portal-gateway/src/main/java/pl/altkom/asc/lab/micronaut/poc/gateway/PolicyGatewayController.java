@@ -7,7 +7,7 @@ import io.micronaut.http.annotation.Post;
 import io.micronaut.http.annotation.QueryValue;
 import io.micronaut.security.annotation.Secured;
 import io.micronaut.security.rules.SecurityRule;
-import io.reactivex.Maybe;
+import reactor.core.publisher.Mono;
 import lombok.extern.slf4j.Slf4j;
 import pl.altkom.asc.lab.micronaut.poc.gateway.client.v1.PolicyGatewayClient;
 import pl.altkom.asc.lab.micronaut.poc.gateway.client.v1.PolicySearchGatewayClient;
@@ -18,7 +18,7 @@ import pl.altkom.asc.lab.micronaut.poc.policy.service.api.v1.commands.terminatep
 import pl.altkom.asc.lab.micronaut.poc.policy.service.api.v1.commands.terminatepolicy.TerminatePolicyResult;
 import pl.altkom.asc.lab.micronaut.poc.policy.service.api.v1.queries.getpolicydetails.GetPolicyDetailsQueryResult;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 import java.security.Principal;
 
 @Slf4j
@@ -32,7 +32,7 @@ public class PolicyGatewayController {
     private PolicySearchGatewayClient policySearchClient;
 
     @Get
-    public Maybe<FindPolicyQueryResult> policies(@QueryValue(value = "q", defaultValue = "*") String q) {
+    public Mono<FindPolicyQueryResult> policies(@QueryValue(value = "q", defaultValue = "*") String q) {
         return policySearchClient.policies(q)
                 .doOnSuccess(result -> log.info("Policies found for query '{}': {}", q, result.getPolicies().size()))
                 .doOnError(error -> log.error("Error searching policies: {}", error.getMessage()));

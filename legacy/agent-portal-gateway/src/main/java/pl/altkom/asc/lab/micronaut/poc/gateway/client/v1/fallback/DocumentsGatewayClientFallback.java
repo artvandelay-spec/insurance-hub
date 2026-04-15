@@ -6,7 +6,7 @@ import org.jetbrains.annotations.NotNull;
 import pl.altkom.asc.lab.micronaut.poc.documents.api.queries.finddocuments.FindDocumentsResult;
 import pl.altkom.asc.lab.micronaut.poc.gateway.client.v1.DocumentsGatewayClient;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import java.util.Collections;
 
 @Slf4j

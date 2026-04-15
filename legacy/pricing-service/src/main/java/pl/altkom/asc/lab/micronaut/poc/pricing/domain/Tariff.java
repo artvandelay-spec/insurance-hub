@@ -1,14 +1,16 @@
 package pl.altkom.asc.lab.micronaut.poc.pricing.domain;
 
+import io.micronaut.core.annotation.Introspected;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "tariff")
+@Introspected
 @NoArgsConstructor
 @Getter
 public class Tariff {

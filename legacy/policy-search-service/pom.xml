@@ -8,41 +8,31 @@
     <version>1.0.0-SNAPSHOT</version>
 
     <parent>
-        <groupId>io.micronaut</groupId>
+        <groupId>io.micronaut.platform</groupId>
         <artifactId>micronaut-parent</artifactId>
-        <version>2.4.0</version>
+        <version>4.8.2</version>
     </parent>
 
     <properties>
-        <jdk.version>14</jdk.version>
+        <jdk.version>21</jdk.version>
         <maven.compiler.target>${jdk.version}</maven.compiler.target>
         <maven.compiler.source>${jdk.version}</maven.compiler.source>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <micronaut.version>2.4.0</micronaut.version>
+        <micronaut.version>4.8.2</micronaut.version>
         <exec.mainClass>pl.altkom.asc.lab.micronaut.poc.policy.search.PolicySearchApplication</exec.mainClass>
-        <micronaut.data.version>2.3.1</micronaut.data.version>
-        <maven-surefire-plugin.version>2.22.2</maven-surefire-plugin.version>
-        <maven-failsafe-plugin.version>2.22.2</maven-failsafe-plugin.version>
-        <elasticsearch.version>7.17.0</elasticsearch.version>
+        <micronaut.data.version>4.10.2</micronaut.data.version>
+        <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
+        <maven-failsafe-plugin.version>3.5.2</maven-failsafe-plugin.version>
+        <elasticsearch.version>7.17.25</elasticsearch.version>
     </properties>
-
-    <repositories>
-        <repository>
-            <id>github</id>
-            <url>https://maven.pkg.github.com/igor-baiborodine/insurance-hub</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
 
     <dependencies>
         <!-- LOMBOK -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.16</version>
+            <version>1.18.34</version>
             <scope>provided</scope>
         </dependency>
         <!-- LOMBOK -->
@@ -78,8 +68,8 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>io.micronaut</groupId>
-            <artifactId>micronaut-tracing</artifactId>
+            <groupId>io.micronaut.tracing</groupId>
+            <artifactId>micronaut-tracing-brave</artifactId>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -92,11 +82,6 @@
             <artifactId>zipkin-reporter</artifactId>
             <scope>runtime</scope>
         </dependency>
-        <dependency>
-            <groupId>io.opentracing.brave</groupId>
-            <artifactId>brave-opentracing</artifactId>
-            <scope>compile</scope>
-        </dependency>
         
         <dependency>
           <groupId>org.elasticsearch.client</groupId>
@@ -106,21 +91,21 @@
 
         <dependency>
             <groupId>org.elasticsearch</groupId>
-            <artifactId>elasticsearch</artifactId>
+            <artifactId>elasticsearch-x-content</artifactId>
             <version>${elasticsearch.version}</version>
         </dependency>
 
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
-            <version>1.2.3</version>
+            <version>1.5.12</version>
             <scope>runtime</scope>
         </dependency>
 
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-to-slf4j</artifactId>
-            <version>2.13.3</version>
+            <version>2.24.3</version>
             <scope>runtime</scope>
         </dependency>
 
@@ -154,6 +139,12 @@
             <groupId>pl.altkom.asc.lab.micronaut.poc</groupId>
             <artifactId>policy-service-api</artifactId>
             <version>1.0.0-SNAPSHOT</version>
+            <scope>compile</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
             <scope>compile</scope>
         </dependency>
     </dependencies>
@@ -202,16 +193,11 @@
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
-                            <version>1.18.16</version>
+                            <version>1.18.34</version>
                         </path>
                         <path>
                             <groupId>io.micronaut</groupId>
                             <artifactId>micronaut-inject-java</artifactId>
-                            <version>${micronaut.version}</version>
-                        </path>
-                        <path>
-                            <groupId>io.micronaut</groupId>
-                            <artifactId>micronaut-validation</artifactId>
                             <version>${micronaut.version}</version>
                         </path>
                         <path>
@@ -232,16 +218,11 @@
                                 <path>
                                     <groupId>org.projectlombok</groupId>
                                     <artifactId>lombok</artifactId>
-                                    <version>1.18.16</version>
+                                    <version>1.18.34</version>
                                 </path>
                                 <path>
                                     <groupId>io.micronaut</groupId>
                                     <artifactId>micronaut-inject-java</artifactId>
-                                    <version>${micronaut.version}</version>
-                                </path>
-                                <path>
-                                    <groupId>io.micronaut</groupId>
-                                    <artifactId>micronaut-validation</artifactId>
                                     <version>${micronaut.version}</version>
                                 </path>
                                 <path>

@@ -7,7 +7,7 @@ import io.minio.MinioClient
 import okhttp3.OkHttpClient
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
-import javax.inject.Singleton
+import jakarta.inject.Singleton
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManager
 import javax.net.ssl.X509TrustManager

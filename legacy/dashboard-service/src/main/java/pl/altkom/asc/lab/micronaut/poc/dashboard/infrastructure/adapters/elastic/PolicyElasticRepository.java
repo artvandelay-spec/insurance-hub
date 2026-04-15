@@ -14,7 +14,7 @@ import pl.altkom.asc.lab.micronaut.poc.dashboard.infrastructure.adapters.elastic
 
 import java.io.IOException;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

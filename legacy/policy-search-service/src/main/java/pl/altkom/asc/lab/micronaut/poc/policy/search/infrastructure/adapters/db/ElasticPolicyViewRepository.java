@@ -1,10 +1,10 @@
 package pl.altkom.asc.lab.micronaut.poc.policy.search.infrastructure.adapters.db;
 
-import io.reactivex.Maybe;
+import reactor.core.publisher.Mono;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.elasticsearch.action.index.IndexRequest;
@@ -33,11 +33,11 @@ public class ElasticPolicyViewRepository implements PolicyViewRepository {
         log.info("Saving policy {}", policy);
         IndexRequest indexRequest = new IndexRequest(INDEX_NAME).id(policy.getNumber());
         indexRequest.source(jsonConverter.stringifyObject(policy), XContentType.JSON);
-        elasticClientAdapter.index(indexRequest).blockingGet();
+        elasticClientAdapter.index(indexRequest).block();
     }
     
     @Override
-    public Maybe<List<PolicyView>> findAll(FindPolicyQuery query) {
+    public Mono<List<PolicyView>> findAll(FindPolicyQuery query) {
         log.info("Searching policies for query: {}", query.getQueryText());
 
         QueryStringQueryBuilder queryStringQueryBuilder = QueryBuilders.queryStringQuery(query.getQueryText())

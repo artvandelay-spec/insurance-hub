@@ -1,12 +1,13 @@
 package pl.altkom.asc.lab.micronaut.poc.payment.domain;
 
+import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.DateCreated;
 import io.micronaut.data.annotation.DateUpdated;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "policy_account")
+@Introspected
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Getter
 public class PolicyAccount {

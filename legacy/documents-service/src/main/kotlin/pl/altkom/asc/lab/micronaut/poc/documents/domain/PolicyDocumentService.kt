@@ -10,7 +10,7 @@ import pl.altkom.asc.lab.micronaut.poc.policy.service.api.v1.events.PolicyRegist
 import java.io.ByteArrayInputStream
 import java.time.format.DateTimeFormatter
 import java.nio.charset.StandardCharsets
-import javax.inject.Singleton
+import jakarta.inject.Singleton
 
 @Singleton
 class PolicyDocumentService(

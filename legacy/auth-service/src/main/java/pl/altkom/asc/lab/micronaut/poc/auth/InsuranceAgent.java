@@ -1,6 +1,7 @@
 package pl.altkom.asc.lab.micronaut.poc.auth;
 
 import io.micronaut.core.annotation.Creator;
+import io.micronaut.core.annotation.Introspected;
 import io.micronaut.data.annotation.Id;
 import io.micronaut.data.annotation.MappedEntity;
 import lombok.Data;
@@ -14,6 +15,7 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @MappedEntity
+@Introspected
 public class InsuranceAgent {
 
     @Id

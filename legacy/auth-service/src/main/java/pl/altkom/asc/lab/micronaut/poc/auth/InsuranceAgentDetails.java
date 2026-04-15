@@ -1,18 +1,19 @@
 package pl.altkom.asc.lab.micronaut.poc.auth;
 
-
-import io.micronaut.security.authentication.UserDetails;
 import lombok.Getter;
 
 import java.util.Collection;
 
 @Getter
-class InsuranceAgentDetails extends UserDetails {
+class InsuranceAgentDetails {
 
-    private String avatarUrl;
+    private final String username;
+    private final String avatarUrl;
+    private final Collection<String> roles;
 
     InsuranceAgentDetails(String username, String avatarUrl, Collection<String> roles) {
-        super(username, roles);
+        this.username = username;
         this.avatarUrl = avatarUrl;
-   }
+        this.roles = roles;
+    }
 }

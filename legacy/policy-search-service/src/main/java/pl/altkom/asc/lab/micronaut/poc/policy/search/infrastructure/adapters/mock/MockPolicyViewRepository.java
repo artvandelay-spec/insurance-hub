@@ -3,13 +3,13 @@ package pl.altkom.asc.lab.micronaut.poc.policy.search.infrastructure.adapters.mo
 import io.micronaut.context.annotation.Replaces;
 import io.micronaut.context.annotation.Requires;
 import io.micronaut.context.env.Environment;
-import io.reactivex.Maybe;
+import reactor.core.publisher.Mono;
 import pl.altkom.asc.lab.micronaut.poc.policy.search.infrastructure.adapters.db.ElasticPolicyViewRepository;
 import pl.altkom.asc.lab.micronaut.poc.policy.search.readmodel.PolicyView;
 import pl.altkom.asc.lab.micronaut.poc.policy.search.readmodel.PolicyViewRepository;
 import pl.altkom.asc.lab.micronaut.poc.policy.search.service.api.v1.queries.findpolicy.FindPolicyQuery;
 
-import javax.inject.Singleton;
+import jakarta.inject.Singleton;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -53,8 +53,8 @@ public class MockPolicyViewRepository implements PolicyViewRepository {
     }
 
     @Override
-    public Maybe<List<PolicyView>> findAll(FindPolicyQuery query) {
-        return Maybe.just(new ArrayList<>(policyMap.values()));
+    public Mono<List<PolicyView>> findAll(FindPolicyQuery query) {
+        return Mono.just(new ArrayList<>(policyMap.values()));
     }
 
     @Override
